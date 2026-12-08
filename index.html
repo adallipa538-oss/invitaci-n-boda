@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sergio y Carmiña · 16 de Enero, 2027</title>
+
+  <!-- Google Fonts: Great Vibes (caligrafía), Cormorant Garamond (serif elegante), Montserrat (texto limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aviacion: {
+              DEFAULT: '#2b4c6f',
+              deep: '#1e3a56',
+              dark: '#14293d',
+              soft: '#e7eff6'
+            },
+            dumbo: {
+              DEFAULT: '#6d849c',
+              light: '#8ba0b5',
+              mist: '#edf2f7',
+              border: '#d4dee8'
+            },
+            /* Paleta actualizada a Rosado Bebé */
+            rosa: {
+              DEFAULT: '#f4b6c2',
+              light: '#fad4dc',
+              soft: '#fef1f4',
+              deep: '#df8fa1'
+            },
+            vino: {
+              DEFAULT: '#7a1628',
+              deep: '#520b18',
+              light: '#9c2238'
+            },
+            dorado: {
+              DEFAULT: '#c8a96a',
+              light: '#e6d2a4'
+            },
+            marfil: {
+              DEFAULT: '#faf6f0',
+              paper: '#f6f1e7'
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+     * BASE, TIPOGRAFÍA NUMÉRICA UNIFORME Y TEXTURAS
+     * ===================================================================== */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #e4ebf2;
+      color: #1e3a56;
+      overflow-x: hidden;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Números con la misma altura uniforme que las letras (16, 2027, horarios, contador) */
+    .lining-nums {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    /* Textura fina de papel de algodón color hueso/marfil */
+    .cotton-paper {
+      background-color: #f9f6f0;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.72) 0%, transparent 52%),
+        radial-gradient(circle at 82% 84%, rgba(214, 202, 184, 0.36) 0%, transparent 56%),
+        linear-gradient(145deg, #f9f6f0 0%, #f3ede2 52%, #ede6da 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+    /* Fondo botánico sutil con acento en rosado bebé */
+    .botanical-bg {
+      background-color: #faf6f0;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(244, 182, 194, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 90% 85%, rgba(43, 76, 111, 0.09) 0%, transparent 42%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c8a96a' stroke-width='0.6' opacity='0.14'%3E%3Cpath d='M60 15 C68 30 68 45 60 60 C52 45 52 30 60 15 Z'/%3E%3Cpath d='M60 60 C75 52 90 52 105 60 C90 68 75 68 60 60 Z'/%3E%3Cpath d='M60 60 C52 75 52 90 60 105 C68 90 68 75 60 60 Z'/%3E%3Cpath d='M60 60 C45 68 30 68 15 60 C30 52 45 52 60 60 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* =====================================================================
+     * 1. SOBRE INICIAL Y SELLO COLOR VINO 100% VISIBLE
+     * ===================================================================== */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity 0.9s ease 0.6s, visibility 0.9s ease 0.6s;
+    }
+
+    #envelope-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Contenedores de las 4 solapas con sombras profundas en cada pliegue */
+    .flap-wrapper {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 1.15s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.85s ease 0.22s;
+      will-change: transform;
+    }
+
+    .flap-paper-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Solapa inferior */
+    .flap-bottom-wrap {
+      z-index: 1;
+      filter: drop-shadow(0 -14px 24px rgba(45, 34, 24, 0.22));
+    }
+    .flap-bottom {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 100% 100%, 50% 45%);
+      background: linear-gradient(0deg, #e7dfd1 0%, #f5efe4 58%, #f9f6f0 94%, #ffffff 100%);
+    }
+
+    /* Solapa izquierda */
+    .flap-left-wrap {
+      z-index: 2;
+      filter: drop-shadow(16px 4px 26px rgba(38, 28, 19, 0.26));
+    }
+    .flap-left {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 54% 50%, 0 100%);
+      background: linear-gradient(125deg, #faf7f2 0%, #f3ece0 65%, #e7ded0 96%, #fdfbf7 100%);
+    }
+
+    /* Solapa derecha */
+    .flap-right-wrap {
+      z-index: 3;
+      filter: drop-shadow(-16px 4px 26px rgba(38, 28, 19, 0.26));
+    }
+    .flap-right {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 0, 46% 50%, 100% 100%);
+      background: linear-gradient(235deg, #f9f6f0 0%, #f1eadf 65%, #e5dccd 96%, #fdfbf7 100%);
+    }
+
+    /* Solapa superior en V con sombra profunda sobre el centro */
+    .flap-top-wrap {
+      z-index: 4;
+      filter: drop-shadow(0 20px 30px rgba(36, 26, 18, 0.34))
+              drop-shadow(0 5px 10px rgba(36, 26, 18, 0.18));
+    }
+    .flap-top {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      background: linear-gradient(180deg, #fcfaf5 0%, #f6f0e5 62%, #ece3d4 94%, #fffdf9 100%);
+    }
+
+    /* Bisel luminoso (grosor real del papel en los cantos de las solapas) */
+    .flap-bevel-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Animación de apertura de las 4 solapas */
+    #envelope-screen.opened .flap-top-wrap {
+      transform: translateY(-115%) scaleY(0.92);
+    }
+    #envelope-screen.opened .flap-bottom-wrap {
+      transform: translateY(115%);
+    }
+    #envelope-screen.opened .flap-left-wrap {
+      transform: translateX(-115%) rotate(-5deg);
+    }
+    #envelope-screen.opened .flap-right-wrap {
+      transform: translateX(115%) rotate(5deg);
+    }
+
+    /* Botón del sello de lacre color vino */
+    .wax-seal-btn {
+      position: relative;
+      z-index: 20;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .wax-seal-btn:hover {
+      transform: scale(1.05);
+    }
+    .wax-seal-btn:active,
+    .wax-seal-btn.pressing {
+      transform: scale(0.93);
+    }
+
+    #envelope-screen.opened .wax-seal-btn,
+    #envelope-screen.opened .curved-prompt {
+      transform: scale(0.75);
+      opacity: 0;
+    }
+
+    .wax-seal-svg {
+      filter: drop-shadow(0 18px 24px rgba(40, 6, 14, 0.5))
+              drop-shadow(0 6px 10px rgba(82, 11, 24, 0.4));
+      animation: sealBreath 3.2s ease-in-out infinite;
+    }
+
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes sealShine {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.72; }
+    }
+    .wax-glint {
+      animation: sealShine 3.4s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+     * 2. PÉTALOS Y HOJITAS CAYENDO EN TONOS ROSADO BEBÉ
+     * ===================================================================== */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation-name: petalFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% { opacity: 0.78; }
+      50% {
+        transform: translate3d(26px, 50vh, 0) rotate(180deg) scale(1);
+        opacity: 0.68;
+      }
+      88% { opacity: 0.45; }
+      100% {
+        transform: translate3d(-22px, 108vh, 0) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+     * 3. ANIMACIONES DE ENTRADA Y BOTÁNICAS
+     * ===================================================================== */
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom {
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal { transform: translateY(24px); }
+    .reveal-left { transform: translateX(-24px); }
+    .reveal-right { transform: translateX(24px); }
+    .reveal-zoom { transform: scale(0.94); }
+
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible,
+    .reveal-zoom.visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+      50% { transform: rotate(3.5deg) translateY(-3px); }
+    }
+    .animate-sway {
+      animation: swaySlow 5s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .animate-sway-reverse {
+      animation: swaySlow 5.6s ease-in-out infinite reverse;
+      transform-origin: center top;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.22); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      70% { transform: scale(1); }
+    }
+    .animate-heartbeat {
+      animation: heartbeat 2.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+    }
+    .animate-sparkle {
+      animation: sparkleTwinkle 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .shimmer-line {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      transform: translateX(-100%);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+    }
+
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      45%, 100% { transform: translateX(340%) skewX(-20deg); }
+    }
+
+    /* =====================================================================
+     * 4. ANIMACIONES DE ICONOS (SIN RECORTES: overflow: visible)
+     * ===================================================================== */
+    .icon-badge {
+      overflow: visible !important;
+    }
+    .icon-badge svg {
+      overflow: visible !important;
+    }
+
+    /* Iglesia con resplandor y balanceo suave en rosado bebé */
+    @keyframes churchGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(244, 182, 194, 0)); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 5px rgba(244, 182, 194, 0.65)); }
+    }
+    .icon-church {
+      animation: churchGlow 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Copas chocando + chispitas */
+    @keyframes clinkLeft {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      40%, 60% { transform: rotate(9deg) translateX(1.2px); }
+    }
+    @keyframes clinkRight {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      40%, 60% { transform: rotate(-9deg) translateX(-1.2px); }
+    }
+    @keyframes sparkPop {
+      0%, 25%, 100% { opacity: 0; transform: translateY(2px) scale(0.7); }
+      50% { opacity: 1; transform: translateY(-2px) scale(1.1); }
+    }
+    .glass-left {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: clinkLeft 2.4s ease-in-out infinite;
+    }
+    .glass-right {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: clinkRight 2.4s ease-in-out infinite;
+    }
+    .toast-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkPop 2.4s ease-in-out infinite;
+    }
+
+    /* Notas musicales flotando */
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(1px) rotate(-4deg); }
+      50% { transform: translateY(-3px) rotate(5deg); }
+    }
+    .icon-note-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: noteFloat 2.2s ease-in-out infinite;
+    }
+    .icon-note-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: noteFloat 2.6s ease-in-out infinite 0.5s;
+    }
+
+    /* Cubiertos / cena */
+    @keyframes dinnerTilt {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .icon-dinner {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dinnerTilt 2.8s ease-in-out infinite;
+    }
+
+    /* Flama de la torta */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.85; }
+      50% { transform: scale(1.25) translateY(-1px); opacity: 1; }
+    }
+    .cake-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flameFlicker 1.6s ease-in-out infinite;
+    }
+
+    /* Ecualizador y barra de música */
+    .music-bars span {
+      display: inline-block;
+      width: 3px;
+      background-color: currentColor;
+      border-radius: 999px;
+      animation: soundBar 1.05s ease-in-out infinite;
+    }
+    .music-bars.paused span {
+      animation-play-state: paused;
+      height: 5px !important;
+    }
+    .music-bars span:nth-child(1) { height: 10px; animation-delay: 0s; }
+    .music-bars span:nth-child(2) { height: 18px; animation-delay: 0.18s; }
+    .music-bars span:nth-child(3) { height: 12px; animation-delay: 0.36s; }
+    .music-bars span:nth-child(4) { height: 15px; animation-delay: 0.52s; }
+
+    @keyframes soundBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes progressFlow {
+      0% { width: 12%; }
+      50% { width: 80%; }
+      100% { width: 12%; }
+    }
+    .music-progress-fill {
+      width: 28%;
+      transition: width 0.35s ease;
+    }
+    .music-progress-fill.playing {
+      animation: progressFlow 18s ease-in-out infinite;
+    }
+
+    @keyframes countFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .countdown-box {
+      animation: countFloat 4s ease-in-out infinite;
+    }
+    .countdown-box:nth-child(2) { animation-delay: 0.4s; }
+    .countdown-box:nth-child(3) { animation-delay: 0.8s; }
+    .countdown-box:nth-child(4) { animation-delay: 1.2s; }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-9px) scale(1.16); opacity: 0.9; }
+    }
+    .animate-float-heart {
+      animation: floatHeart 3.6s ease-in-out infinite;
+    }
+
+    /* Contenedor oculto de YouTube para respaldo de audio */
+    #yt-player-host {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+
+<body class="envelope-locked antialiased selection:bg-rosa/25 selection:text-aviacion-deep">
+
+  <!-- ===================================================================== -->
+  <!-- 1. SOBRE INICIAL ULTRA-REALISTA + SELLO COLOR VINO ORGÁNICO           -->
+  <!-- ===================================================================== -->
+  <div id="envelope-screen" class="cotton-paper" role="dialog" aria-label="Sobre de invitación de boda de Sergio y Carmiña">
+    <div class="envelope-stage">
+      <!-- Cuatro solapas en V con textura de algodón, sombras profundas y bisel iluminado en los cantos -->
+      <div class="flap-wrapper flap-bottom-wrap">
+        <div class="flap-bottom"><div class="flap-paper-grain"></div></div>
+        <svg class="flap-bevel-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,100 50,45 100,100" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.45" />
+        </svg>
+      </div>
+
+      <div class="flap-wrapper flap-left-wrap">
+        <div class="flap-left"><div class="flap-paper-grain"></div></div>
+        <svg class="flap-bevel-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,0 54,50 0,100" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="0.4" />
+        </svg>
+      </div>
+
+      <div class="flap-wrapper flap-right-wrap">
+        <div class="flap-right"><div class="flap-paper-grain"></div></div>
+        <svg class="flap-bevel-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="100,0 46,50 100,100" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="0.4" />
+        </svg>
+      </div>
+
+      <div class="flap-wrapper flap-top-wrap">
+        <div class="flap-top"><div class="flap-paper-grain"></div></div>
+        <svg class="flap-bevel-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,0 50,55 100,0" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="0.5" />
+          <polyline points="0,0.4 50,55.4 100,0.4" fill="none" stroke="rgba(166,144,118,0.35)" stroke-width="0.35" />
+        </svg>
+      </div>
+
+      <!-- Centro: Texto curvado "Toque para abrir" + Sello de Lacre 3D Color Vino -->
+      <div class="relative z-20 flex flex-col items-center justify-center -mt-2">
+        <svg
+          class="curved-prompt w-64 h-24 -mb-10 pointer-events-none transition-all duration-500"
+          viewBox="0 0 260 110"
+          aria-hidden="true"
+        >
+          <defs>
+            <path id="curveOpenPath" d="M 28,98 A 106,106 0 0,1 232,98" />
+          </defs>
+          <text
+            fill="#6e3c2c"
+            font-family="'Cormorant Garamond', Georgia, serif"
+            font-size="23"
+            font-style="italic"
+            font-weight="700"
+            letter-spacing="1.5"
+          >
+            <textPath href="#curveOpenPath" startOffset="50%" text-anchor="middle">
+              Toque para abrir
+            </textPath>
+          </text>
+        </svg>
+
+        <button
+          id="open-envelope-btn"
+          type="button"
+          class="wax-seal-btn focus:outline-none focus-visible:ring-4 focus-visible:ring-vino/50 rounded-full p-1"
+          aria-label="Toque para abrir la invitación de Sergio y Carmiña"
+        >
+          <svg
+            class="wax-seal-svg w-36 h-36 sm:w-40 sm:h-40"
+            viewBox="0 0 240 240"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <!-- Gradiente 3D de cera COLOR VINO/BORGOÑA intenso -->
+              <radialGradient id="sealWineGrad" cx="32%" cy="26%" r="76%">
+                <stop offset="0%" stop-color="#9e2238" />
+                <stop offset="34%" stop-color="#7a1628" />
+                <stop offset="72%" stop-color="#520c18" />
+                <stop offset="100%" stop-color="#33050d" />
+              </radialGradient>
+
+              <!-- Reborde elevado de cera aplastada -->
+              <linearGradient id="sealWineRim" x1="12%" y1="8%" x2="88%" y2="92%">
+                <stop offset="0%" stop-color="#f2a8b6" stop-opacity="0.78" />
+                <stop offset="28%" stop-color="#7a1628" stop-opacity="0.28" />
+                <stop offset="72%" stop-color="#450813" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#240208" stop-opacity="0.92" />
+              </linearGradient>
+
+              <!-- Centro hundido del cuño -->
+              <radialGradient id="sealWineWell" cx="62%" cy="62%" r="72%">
+                <stop offset="0%" stop-color="#87192d" />
+                <stop offset="56%" stop-color="#5e0d1c" />
+                <stop offset="100%" stop-color="#36050e" />
+              </radialGradient>
+
+              <!-- Relieve grabado -->
+              <filter id="sealDeboss" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="1" dy="1.4" stdDeviation="0.9" flood-color="#240208" flood-opacity="0.92" />
+                <feDropShadow dx="-0.7" dy="-0.8" stdDeviation="0.55" flood-color="#f7bbc6" flood-opacity="0.48" />
+              </filter>
+            </defs>
+
+            <!-- Forma orgánica irregular de cera derramada -->
+            <path
+              d="M118,15
+                 C137,11 153,23 169,25
+                 C187,27 199,42 207,58
+                 C216,74 225,90 222,110
+                 C220,127 227,145 218,161
+                 C210,177 197,185 185,197
+                 C172,209 154,220 134,217
+                 C116,215 100,225 82,217
+                 C64,210 51,197 38,185
+                 C25,173 16,156 19,137
+                 C21,120 11,103 18,85
+                 C24,68 35,55 47,42
+                 C59,29 76,25 92,19
+                 C101,16 109,17 118,15 Z"
+              fill="url(#sealWineGrad)"
+            />
+
+            <!-- Reborde elevado irregular de cera -->
+            <path
+              d="M119,26
+                 C135,23 149,32 163,35
+                 C179,38 190,49 197,63
+                 C205,77 212,92 210,110
+                 C208,125 214,140 206,154
+                 C199,168 188,176 177,186
+                 C165,197 151,206 133,205
+                 C117,204 102,212 86,205
+                 C71,199 60,188 49,177
+                 C37,167 29,153 31,136
+                 C33,121 25,105 31,90
+                 C36,75 46,64 56,52
+                 C67,41 81,36 95,31
+                 C104,28 111,28 119,26 Z"
+              fill="none"
+              stroke="url(#sealWineRim)"
+              stroke-width="8"
+            />
+
+            <!-- Brillos especulares realistas y marcas de cera -->
+            <path d="M46,68 C52,61 60,55 68,52" fill="none" stroke="#33050d" stroke-width="2" stroke-linecap="round" opacity="0.52" />
+            <path d="M188,166 C181,175 173,182 162,188" fill="none" stroke="#33050d" stroke-width="2.2" stroke-linecap="round" opacity="0.52" />
+            <path class="wax-glint" d="M54,58 C72,37 100,28 130,30" fill="none" stroke="#ffe6eb" stroke-width="3.4" stroke-linecap="round" opacity="0.52" />
+            <path d="M168,192 C182,183 194,171 201,156" fill="none" stroke="#f7bbc6" stroke-width="1.6" stroke-linecap="round" opacity="0.28" />
+
+            <!-- Centro hundido por el cuño -->
+            <circle cx="120" cy="119" r="68" fill="url(#sealWineWell)" />
+            <circle cx="120" cy="119" r="67" fill="none" stroke="#2d030a" stroke-width="3.6" opacity="0.82" />
+            <circle cx="120" cy="119" r="62.5" fill="none" stroke="#e894a4" stroke-width="1.2" opacity="0.48" />
+
+            <!-- Corona botánica fina + Iniciales "S y C" -->
+            <g filter="url(#sealDeboss)" stroke="#e695a4" fill="none" opacity="0.92">
+              <path d="M100,168 C74,158 63,131 69,102 C73,84 85,72 102,66" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M71,135 C61,130 60,121 67,117 C74,121 74,128 71,135Z" fill="#d97b8d" stroke="none" />
+              <path d="M69,112 C61,105 63,96 71,95 C76,100 73,107 69,112Z" fill="#d97b8d" stroke="none" />
+              <path d="M78,90 C73,82 77,74 85,76 C87,82 83,88 78,90Z" fill="#d97b8d" stroke="none" />
+              <path d="M84,154 C74,154 71,146 77,141 C84,143 87,148 84,154Z" fill="#d97b8d" stroke="none" />
+
+              <path d="M140,168 C166,158 177,131 171,102 C167,84 155,72 138,66" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M169,135 C179,130 180,121 173,117 C166,121 166,128 169,135Z" fill="#d97b8d" stroke="none" />
+              <path d="M171,112 C179,105 177,96 169,95 C164,100 167,107 171,112Z" fill="#d97b8d" stroke="none" />
+              <path d="M162,90 C167,82 163,74 155,76 C153,82 157,88 162,90Z" fill="#d97b8d" stroke="none" />
+              <path d="M156,154 C166,154 169,146 163,141 C156,143 153,148 156,154Z" fill="#d97b8d" stroke="none" />
+
+              <text
+                x="120"
+                y="130"
+                text-anchor="middle"
+                fill="#fae0e5"
+                stroke="none"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-size="40"
+                font-weight="600"
+                letter-spacing="1"
+              >
+                S <tspan font-style="italic" font-size="34" font-weight="500">y</tspan> C
+              </text>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Capa de lluvia suave de pétalos y hojitas en rosado bebé -->
+  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+
+  <!-- Audio local prioritario (musica.mp3) + Respaldo oculto de YouTube -->
+  <audio id="local-audio" src="musica.mp3" loop preload="auto"></audio>
+  <div id="yt-player-host">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL (Columna elegante mobile-first centrada)         -->
+  <!-- ===================================================================== -->
+  <main class="w-full max-w-[460px] mx-auto bg-marfil min-h-screen shadow-[0_0_55px_rgba(30,58,86,0.18)] relative overflow-hidden">
+
+    <!-- =================================================================== -->
+    <!-- 1. PORTADA HERO (SIEMPRE VISIBLE — 1.jpeg centrada y difuminada)    -->
+    <!-- =================================================================== -->
+    <header
+      class="relative w-full min-h-screen flex flex-col justify-end items-center text-center px-6 pb-12 pt-20 overflow-hidden"
+      style="background: linear-gradient(180deg, #24425d 0%, #2c4c6b 55%, #1a334a 100%);"
+    >
+      <!-- Fotografía principal 1.jpeg centrada visualmente (ajusta el 42% horizontal si deseas moverla un poco más a la izq/der) -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="1.jpeg"
+          alt="Sergio Laredo y Carmiña Gonzales"
+          class="w-full h-full object-cover object-[42%_20%]"
+          onerror="this.style.display='none';"
+        />
+        <!-- Difuminado radial suave en los bordes -->
+        <div
+          class="absolute inset-0"
+          style="background: radial-gradient(circle at 50% 34%, rgba(36, 66, 93, 0.06) 24%, rgba(36, 66, 93, 0.62) 78%, rgba(20, 41, 61, 0.92) 100%);"
+        ></div>
+        <!-- Difuminado lineal desde arriba y hacia abajo en azul aviación -->
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(36, 66, 93, 0.42) 0%, rgba(36, 66, 93, 0.08) 28%, rgba(36, 66, 93, 0.48) 62%, rgba(36, 66, 93, 0.94) 85%, #1e3a56 100%);"
+        ></div>
+      </div>
+
+      <!-- Marco ornamental sutil -->
+      <div class="absolute inset-4 rounded-3xl border border-white/20 pointer-events-none z-10"></div>
+
+      <!-- Contenido formal de la portada (siempre visible, sin opacity:0) -->
+      <div class="relative z-20 w-full max-w-xs mx-auto text-white pb-2">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-rosa-soft font-medium mb-4 drop-shadow">
+          Nos casamos
+        </p>
+
+        <h1 class="font-serif text-5xl sm:text-[56px] font-semibold tracking-wide leading-[1.06] text-white drop-shadow-[0_4px_16px_rgba(14,28,42,0.55)]">
+          <span class="block">Sergio</span>
+          <span class="block font-script text-4xl sm:text-5xl text-rosa-light font-normal my-1">y</span>
+          <span class="block">Carmiña</span>
+        </h1>
+
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-dorado-light to-transparent mx-auto my-5 shimmer-line"></div>
+
+        <!-- Fecha flanqueada por corazoncitos con números uniformes -->
+        <div class="flex items-center justify-center gap-2.5 text-marfil">
+          <svg class="w-3.5 h-3.5 text-rosa-light animate-heartbeat shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <p class="font-serif lining-nums text-base sm:text-lg uppercase tracking-[0.22em] font-medium drop-shadow">
+            16 de Enero, 2027
+          </p>
+          <svg class="w-3.5 h-3.5 text-rosa-light animate-heartbeat shrink-0" style="animation-delay:0.4s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+
+        <!-- Indicador animado para deslizar hacia abajo -->
+        <div class="mt-9 flex flex-col items-center gap-1.5 opacity-85">
+          <span class="text-[10px] uppercase tracking-[0.26em] text-rosa-soft/90">Desliza</span>
+          <svg class="w-5 h-5 text-dorado-light animate-bounce" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 2. REPRODUCTOR DE MÚSICA LIMPIO (La Bondad de Dios)                 -->
+    <!-- =================================================================== -->
+    <section class="px-5 pt-6 pb-2 botanical-bg">
+      <div class="bg-white rounded-2xl border border-dumbo-border shadow-[0_8px_24px_rgba(30,58,86,0.08)] px-4 py-3.5 flex items-center gap-3.5">
+        <button
+          id="music-toggle-bar"
+          type="button"
+          aria-label="Reproducir o pausar música"
+          class="w-11 h-11 rounded-full bg-aviacion hover:bg-aviacion-deep text-white flex items-center justify-center shrink-0 shadow-md transition-all"
+        >
+          <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg class="icon-pause w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <div class="flex-1 min-w-0">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-rosa-deep font-semibold">
+            Nuestra Canción
+          </p>
+          <p class="font-serif text-lg text-aviacion-deep font-semibold truncate leading-tight">
+            La Bondad de Dios
+          </p>
+          <div class="w-full h-1.5 bg-aviacion-soft rounded-full overflow-hidden mt-1.5">
+            <div id="music-progress" class="music-progress-fill h-full bg-gradient-to-r from-aviacion to-rosa rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="music-bars paused flex items-end gap-[3px] h-5 text-aviacion shrink-0 pr-1" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. VERSÍCULO BÍBLICO (Mateo 19:6 · Reina-Valera 1960)               -->
+    <!-- =================================================================== -->
+    <section class="relative px-6 py-10 text-center bg-gradient-to-b from-marfil via-rosa-soft/65 to-marfil overflow-hidden">
+      <div class="reveal max-w-sm mx-auto relative z-10">
+        <!-- Adorno floral con pétalos en rosado bebé y corazón azul aviación palpitante -->
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <svg class="w-10 h-10 animate-sway" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <g transform="translate(24 24)">
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#fad4dc" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#f4b6c2" transform="rotate(72)" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#fad4dc" transform="rotate(144)" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#f4b6c2" transform="rotate(216)" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#faf6f0" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="3" fill="#c8a96a" />
+            </g>
+          </svg>
+          <svg class="w-5 h-5 text-aviacion animate-heartbeat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <svg class="w-10 h-10 animate-sway-reverse" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <g transform="translate(24 24)">
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#fad4dc" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#f4b6c2" transform="rotate(72)" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#fad4dc" transform="rotate(144)" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#f4b6c2" transform="rotate(216)" />
+              <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#faf6f0" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="3" fill="#c8a96a" />
+            </g>
+          </svg>
+        </div>
+
+        <blockquote class="font-serif italic text-xl sm:text-2xl text-aviacion-deep leading-relaxed font-medium">
+          “Así que no son ya más dos, sino una sola carne; por tanto, lo que Dios juntó, no lo separe el hombre.”
+        </blockquote>
+        <p class="mt-3 text-[11px] uppercase tracking-[0.24em] text-aviacion font-semibold lining-nums">
+          Mateo 19:6 · Reina-Valera 1960
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PADRES (SOLO PADRES, SIN PADRINOS — Arreglos florales GRANDES)   -->
+    <!-- =================================================================== -->
+    <section class="px-5 py-6 botanical-bg relative">
+      <div class="reveal-zoom relative bg-white rounded-3xl border border-dorado/50 shadow-[0_16px_42px_rgba(30,58,86,0.1)] p-2.5">
+        <div class="relative rounded-2xl border border-rosa/50 px-5 pt-32 pb-28 text-center overflow-hidden">
+          <!-- ARREGLO FLORAL GRANDE SUPERIOR (rosas rosado bebé, peonías y eucalipto) -->
+          <div class="absolute top-0 left-0 right-0 flex justify-center pointer-events-none animate-sway" aria-hidden="true">
+            <svg class="w-full max-w-[400px] h-36 -mt-3" viewBox="0 0 400 150" fill="none">
+              <!-- Ramas y hojas de eucalipto en azul aviación y dumbo -->
+              <path d="M200 72 C145 55 88 52 18 76" stroke="#6f869c" stroke-width="2" stroke-linecap="round" />
+              <path d="M200 72 C255 55 312 52 382 76" stroke="#6f869c" stroke-width="2" stroke-linecap="round" />
+              <path d="M135 56 C118 28 90 22 76 42 C96 52 116 58 135 56Z" fill="#2c4c6b" opacity="0.9" />
+              <path d="M92 60 C70 38 42 40 34 58 C56 64 74 64 92 60Z" fill="#6f869c" opacity="0.85" />
+              <path d="M62 70 C40 62 18 68 12 82 C30 82 48 78 62 70Z" fill="#2c4c6b" opacity="0.72" />
+              <path d="M148 68 C132 90 108 96 96 80 C112 70 130 66 148 68Z" fill="#2c4c6b" opacity="0.75" />
+              <path d="M265 56 C282 28 310 22 324 42 C304 52 284 58 265 56Z" fill="#2c4c6b" opacity="0.9" />
+              <path d="M308 60 C330 38 358 40 366 58 C344 64 326 64 308 60Z" fill="#6f869c" opacity="0.85" />
+              <path d="M338 70 C360 62 382 68 388 82 C370 82 352 78 338 70Z" fill="#2c4c6b" opacity="0.72" />
+              <path d="M252 68 C268 90 292 96 304 80 C288 70 270 66 252 68Z" fill="#2c4c6b" opacity="0.75" />
+              <!-- Ramitas doradas sutiles -->
+              <path d="M168 42 C158 24 142 16 128 18" stroke="#c8a96a" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+              <path d="M232 42 C242 24 258 16 272 18" stroke="#c8a96a" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+              <circle cx="128" cy="18" r="2.4" fill="#c8a96a" />
+              <circle cx="272" cy="18" r="2.4" fill="#c8a96a" />
+
+              <!-- Peonía GRANDE izquierda (rosado bebé y crema) -->
+              <g transform="translate(128 62)">
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" opacity="0.94" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" opacity="0.92" transform="rotate(60)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" opacity="0.94" transform="rotate(120)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#df8fa1" opacity="0.88" transform="rotate(180)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" opacity="0.94" transform="rotate(240)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" opacity="0.92" transform="rotate(300)" />
+                <ellipse cx="0" cy="-9" rx="6" ry="10" fill="#faf6f0" opacity="0.92" transform="rotate(30)" />
+                <ellipse cx="0" cy="-9" rx="6" ry="10" fill="#fad4dc" opacity="0.92" transform="rotate(150)" />
+                <ellipse cx="0" cy="-9" rx="6" ry="10" fill="#faf6f0" opacity="0.92" transform="rotate(270)" />
+                <circle cx="0" cy="0" r="5.5" fill="#c8a96a" />
+              </g>
+
+              <!-- Peonía GRANDE derecha (rosado bebé y crema) -->
+              <g transform="translate(272 62)">
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" opacity="0.94" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" opacity="0.92" transform="rotate(60)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" opacity="0.94" transform="rotate(120)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#df8fa1" opacity="0.88" transform="rotate(180)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" opacity="0.94" transform="rotate(240)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" opacity="0.92" transform="rotate(300)" />
+                <ellipse cx="0" cy="-9" rx="6" ry="10" fill="#faf6f0" opacity="0.92" transform="rotate(30)" />
+                <ellipse cx="0" cy="-9" rx="6" ry="10" fill="#fad4dc" opacity="0.92" transform="rotate(150)" />
+                <ellipse cx="0" cy="-9" rx="6" ry="10" fill="#faf6f0" opacity="0.92" transform="rotate(270)" />
+                <circle cx="0" cy="0" r="5.5" fill="#c8a96a" />
+              </g>
+
+              <!-- Rosa CENTRAL GRANDE (vino suave, rosado bebé y pétalos en capas) -->
+              <g transform="translate(200 54)">
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#df8fa1" opacity="0.92" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#9c2238" opacity="0.82" transform="rotate(45)" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#f4b6c2" opacity="0.94" transform="rotate(90)" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#df8fa1" opacity="0.9" transform="rotate(135)" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#9c2238" opacity="0.82" transform="rotate(180)" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#f4b6c2" opacity="0.94" transform="rotate(225)" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#df8fa1" opacity="0.9" transform="rotate(270)" />
+                <ellipse cx="0" cy="-21" rx="12" ry="20" fill="#fad4dc" opacity="0.94" transform="rotate(315)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#fce4ea" opacity="0.95" transform="rotate(22)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#f4b6c2" opacity="0.92" transform="rotate(112)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#faf6f0" opacity="0.95" transform="rotate(202)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#f4b6c2" opacity="0.92" transform="rotate(292)" />
+                <circle cx="0" cy="0" r="8" fill="#fff6f8" />
+                <circle cx="0" cy="0" r="4.2" fill="#c8a96a" />
+              </g>
+
+              <!-- Capullos laterales -->
+              <g transform="translate(76 68) scale(0.62)">
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#9c2238" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#f4b6c2" transform="rotate(72)" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#fce4ea" transform="rotate(144)" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#df8fa1" transform="rotate(216)" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#f4b6c2" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="4" fill="#e6d2a4" />
+              </g>
+              <g transform="translate(324 68) scale(0.62)">
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#9c2238" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#f4b6c2" transform="rotate(72)" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#fce4ea" transform="rotate(144)" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#df8fa1" transform="rotate(216)" />
+                <ellipse cx="0" cy="-12" rx="7" ry="12" fill="#f4b6c2" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="4" fill="#e6d2a4" />
+              </g>
+            </svg>
+          </div>
+
+          <p class="relative z-10 text-[11px] uppercase tracking-[0.24em] text-aviacion-deep font-semibold mb-7">
+            Con la bendición de Dios y de nuestros padres
+          </p>
+
+          <!-- Padres del Novio (cursiva caligráfica en azul aviación/marino) -->
+          <div class="reveal-left relative z-10 mb-7">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-aviacion font-semibold mb-2">
+              Padres del Novio
+            </p>
+            <p class="font-script text-3xl sm:text-[34px] text-aviacion-deep leading-snug">
+              Josefina Kala Machicado
+            </p>
+            <p class="font-script text-3xl sm:text-[34px] text-aviacion-deep leading-snug mt-0.5">
+              Sergio Laredo Roso
+            </p>
+          </div>
+
+          <!-- Separador con corazoncito azul -->
+          <div class="relative z-10 flex items-center justify-center gap-3 my-5">
+            <span class="w-10 h-[1px] bg-aviacion/30"></span>
+            <svg class="w-4 h-4 text-aviacion animate-heartbeat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="w-10 h-[1px] bg-aviacion/30"></span>
+          </div>
+
+          <!-- Padres de la Novia (cursiva caligráfica en azul aviación/marino + lazo negro de respeto) -->
+          <div class="reveal-right relative z-10 mb-8">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-aviacion font-semibold mb-2">
+              Padres de la Novia
+            </p>
+            <p class="font-script text-3xl sm:text-[34px] text-aviacion-deep leading-snug">
+              Cristina Coarite Mita
+            </p>
+            <p class="font-script text-3xl sm:text-[34px] text-aviacion-deep leading-snug mt-0.5 inline-flex items-center justify-center gap-2">
+              <span>Guillermo Gonzales Tarqui</span>
+              <!-- Lazo negro de respeto en memoria del padre de la novia -->
+              <svg
+                class="w-4 h-5 text-neutral-900 shrink-0 -mt-0.5"
+                viewBox="0 0 24 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="En memoria"
+              >
+                <path
+                  d="M12 3C8.5 3 6.2 5.4 6.2 8.7C6.2 12.2 9.4 15.8 12 18.8C14.6 15.8 17.8 12.2 17.8 8.7C17.8 5.4 15.5 3 12 3ZM12 6.4C13.6 6.4 14.5 7.4 14.5 8.8C14.5 10.6 13.1 12.6 12 14C10.9 12.6 9.5 10.6 9.5 8.8C9.5 7.4 10.4 6.4 12 6.4Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M9.6 16.5L5.2 26.5L8.6 25.4L12 19.2L15.4 25.4L18.8 26.5L14.4 16.5L12 18.8L9.6 16.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </p>
+          </div>
+
+          <!-- Cierre de la tarjeta (nombres de la pareja en cursiva caligráfica azul) -->
+          <div class="reveal relative z-10 pt-2">
+            <p class="font-script text-4xl sm:text-5xl text-aviacion leading-tight">
+              Sergio <span class="text-aviacion-deep mx-1">y</span> Carmiña
+            </p>
+          </div>
+
+          <!-- ARREGLO FLORAL GRANDE ESQUINA INFERIOR IZQUIERDA (abrazando el borde) -->
+          <div class="absolute -bottom-3 -left-3 pointer-events-none animate-sway-reverse" aria-hidden="true">
+            <svg class="w-60 h-44 sm:w-64 sm:h-48" viewBox="0 0 260 190" fill="none">
+              <!-- Ramas y hojas de eucalipto extendiéndose hacia arriba y la derecha -->
+              <path d="M22 174 C36 120 48 64 34 14" stroke="#6f869c" stroke-width="2" stroke-linecap="round" />
+              <path d="M26 172 C92 162 164 158 242 174" stroke="#6f869c" stroke-width="2" stroke-linecap="round" />
+              <path d="M38 106 C14 88 12 60 32 52 C44 68 46 88 38 106Z" fill="#2c4c6b" opacity="0.88" />
+              <path d="M40 66 C58 50 76 52 78 68 C64 74 50 72 40 66Z" fill="#6f869c" opacity="0.82" />
+              <path d="M114 162 C128 134 156 126 170 144 C150 156 132 162 114 162Z" fill="#2c4c6b" opacity="0.88" />
+              <path d="M168 164 C188 144 214 146 222 164 C202 170 184 170 168 164Z" fill="#6f869c" opacity="0.82" />
+              <path d="M98 126 C116 106 140 98 156 104" stroke="#c8a96a" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+              <circle cx="156" cy="104" r="2.5" fill="#c8a96a" />
+
+              <!-- Rosa GRANDE principal en la esquina -->
+              <g transform="translate(64 142)">
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#df8fa1" opacity="0.94" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#9c2238" opacity="0.82" transform="rotate(45)" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#f4b6c2" opacity="0.94" transform="rotate(90)" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#fce4ea" opacity="0.94" transform="rotate(135)" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#9c2238" opacity="0.82" transform="rotate(180)" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#f4b6c2" opacity="0.94" transform="rotate(225)" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#df8fa1" opacity="0.94" transform="rotate(270)" />
+                <ellipse cx="0" cy="-22" rx="13" ry="21" fill="#fad4dc" opacity="0.94" transform="rotate(315)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#faf6f0" opacity="0.95" transform="rotate(20)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#fad4dc" opacity="0.92" transform="rotate(140)" />
+                <ellipse cx="0" cy="-12" rx="8" ry="13" fill="#faf6f0" opacity="0.95" transform="rotate(260)" />
+                <circle cx="0" cy="0" r="8" fill="#fff6f8" />
+                <circle cx="0" cy="0" r="4.2" fill="#c8a96a" />
+              </g>
+
+              <!-- Peonía mediana hacia arriba -->
+              <g transform="translate(46 86) scale(0.78)">
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" transform="rotate(60)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#faf6f0" transform="rotate(120)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#df8fa1" transform="rotate(180)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" transform="rotate(240)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" transform="rotate(300)" />
+                <circle cx="0" cy="0" r="5" fill="#c8a96a" />
+              </g>
+
+              <!-- Peonía mediana hacia la derecha -->
+              <g transform="translate(126 154) scale(0.8)">
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" transform="rotate(60)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#df8fa1" transform="rotate(120)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#fce4ea" transform="rotate(180)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#faf6f0" transform="rotate(240)" />
+                <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#f4b6c2" transform="rotate(300)" />
+                <circle cx="0" cy="0" r="5" fill="#c8a96a" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. CUENTA REGRESIVA (Con corazones animados y flores en esquinas)   -->
+    <!-- =================================================================== -->
+    <section class="mt-6 bg-gradient-to-b from-aviacion to-aviacion-dark text-white px-5 py-12 text-center relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-rosa/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-dumbo/25 blur-3xl pointer-events-none"></div>
+
+      <!-- Flores detalladas en esquinas -->
+      <svg class="animate-sway absolute top-3 left-3 w-14 h-14 pointer-events-none opacity-85" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M12 48 C14 34 22 22 36 14" stroke="#8ba0b5" stroke-width="1.3" />
+        <path d="M22 30 C12 24 10 15 18 12 C23 17 24 24 22 30Z" fill="#6f869c" />
+        <g transform="translate(26 26)">
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#fad4dc" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#f4b6c2" transform="rotate(72)" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#fad4dc" transform="rotate(144)" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#f4b6c2" transform="rotate(216)" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#fff6f8" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="2.6" fill="#e6d2a4" />
+        </g>
+      </svg>
+      <svg class="animate-sway-reverse absolute bottom-3 right-3 w-14 h-14 pointer-events-none opacity-85 rotate-180" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M12 48 C14 34 22 22 36 14" stroke="#8ba0b5" stroke-width="1.3" />
+        <path d="M22 30 C12 24 10 15 18 12 C23 17 24 24 22 30Z" fill="#6f869c" />
+        <g transform="translate(26 26)">
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#fad4dc" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#f4b6c2" transform="rotate(72)" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#fad4dc" transform="rotate(144)" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#f4b6c2" transform="rotate(216)" />
+          <ellipse cx="0" cy="-8" rx="3.8" ry="7" fill="#fff6f8" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="2.6" fill="#e6d2a4" />
+        </g>
+      </svg>
+
+      <!-- Corazones flotantes suaves -->
+      <svg class="animate-float-heart absolute top-10 right-10 w-4 h-4 text-rosa-light pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <svg class="animate-float-heart absolute bottom-12 left-9 w-3.5 h-3.5 text-dorado-light pointer-events-none" style="animation-delay:1.2s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+
+      <div class="reveal relative z-10">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <svg class="w-4 h-4 text-rosa-light animate-heartbeat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <h2 class="font-serif italic text-3xl sm:text-4xl font-medium tracking-wide text-white">
+            Falta poco
+          </h2>
+          <svg class="w-4 h-4 text-rosa-light animate-heartbeat" style="animation-delay:0.5s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+        <p class="font-serif lining-nums text-sm sm:text-base uppercase tracking-[0.22em] text-rosa-soft mb-8">
+          16 de Enero, 2027 · 4:00 pm
+        </p>
+
+        <!-- Contador con corazoncitos separadores -->
+        <div id="countdown-grid" class="flex items-center justify-center gap-1.5 sm:gap-2 max-w-sm mx-auto mb-8">
+          <div class="countdown-box flex-1 bg-white/10 backdrop-blur-sm border border-rosa-light/40 rounded-2xl py-3.5 px-1 shadow-inner">
+            <span id="cd-days" class="block font-serif lining-nums text-3xl sm:text-4xl font-semibold leading-none text-white">00</span>
+            <span class="block text-[10px] uppercase tracking-[0.14em] text-rosa-soft mt-1.5">Días</span>
+          </div>
+          <svg class="w-3 h-3 text-rosa-light shrink-0 animate-heartbeat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <div class="countdown-box flex-1 bg-white/10 backdrop-blur-sm border border-rosa-light/40 rounded-2xl py-3.5 px-1 shadow-inner">
+            <span id="cd-hours" class="block font-serif lining-nums text-3xl sm:text-4xl font-semibold leading-none text-white">00</span>
+            <span class="block text-[10px] uppercase tracking-[0.14em] text-rosa-soft mt-1.5">Horas</span>
+          </div>
+          <svg class="w-3 h-3 text-rosa-light shrink-0 animate-heartbeat" style="animation-delay:0.3s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <div class="countdown-box flex-1 bg-white/10 backdrop-blur-sm border border-rosa-light/40 rounded-2xl py-3.5 px-1 shadow-inner">
+            <span id="cd-minutes" class="block font-serif lining-nums text-3xl sm:text-4xl font-semibold leading-none text-white">00</span>
+            <span class="block text-[10px] uppercase tracking-[0.14em] text-rosa-soft mt-1.5">Min</span>
+          </div>
+          <svg class="w-3 h-3 text-rosa-light shrink-0 animate-heartbeat" style="animation-delay:0.6s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <div class="countdown-box flex-1 bg-white/10 backdrop-blur-sm border border-rosa-light/40 rounded-2xl py-3.5 px-1 shadow-inner">
+            <span id="cd-seconds" class="block font-serif lining-nums text-3xl sm:text-4xl font-semibold leading-none text-white">00</span>
+            <span class="block text-[10px] uppercase tracking-[0.14em] text-rosa-soft mt-1.5">Seg</span>
+          </div>
+        </div>
+
+        <a
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Sergio+Laredo+y+Carmi%C3%B1a+Gonzales&dates=20270116T200000Z/20270117T020000Z&details=Con+la+bendici%C3%B3n+de+Dios%2C+te+invitamos+a+celebrar+nuestra+boda.&location=Sal%C3%B3n+de+eventos+Tulip%C3%A1n+-+https%3A%2F%2Fmaps.app.goo.gl%2FhLCh1nApDkWs41np9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shimmer inline-flex items-center justify-center gap-2.5 bg-[#e89fb0] hover:bg-[#d68599] text-white text-xs sm:text-sm font-medium tracking-wider uppercase px-7 py-3.5 rounded-full shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Agendar en mi calendario
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. ITINERARIO (6 momentos con iconos animados SIN RECORTES)         -->
+    <!-- =================================================================== -->
+    <section class="relative px-6 py-14 botanical-bg overflow-hidden">
+      <!-- Ramas laterales animadas con flores reales con pétalos en rosado bebé -->
+      <svg class="animate-sway absolute -left-2 bottom-20 w-20 h-40 pointer-events-none" viewBox="0 0 80 160" fill="none" aria-hidden="true">
+        <path d="M10,152 C22,115 28,68 18,14" stroke="#2b4c6f" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M19,115 C36,105 44,92 34,86 C24,90 19,104 19,115Z" fill="#6d849c" opacity="0.72" />
+        <g transform="translate(34 78) scale(0.9)">
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#f4b6c2" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#fad4dc" transform="rotate(72)" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#f4b6c2" transform="rotate(144)" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#fad4dc" transform="rotate(216)" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#8a2438" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="3" fill="#fff6f8" />
+        </g>
+      </svg>
+      <svg class="animate-sway-reverse absolute -right-2 top-20 w-20 h-40 pointer-events-none scale-x-[-1]" viewBox="0 0 80 160" fill="none" aria-hidden="true">
+        <path d="M10,152 C22,115 28,68 18,14" stroke="#2b4c6f" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M19,115 C36,105 44,92 34,86 C24,90 19,104 19,115Z" fill="#2b4c6f" opacity="0.65" />
+        <g transform="translate(34 78) scale(0.9)">
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#8a2438" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#f4b6c2" transform="rotate(72)" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#fad4dc" transform="rotate(144)" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#f4b6c2" transform="rotate(216)" />
+          <ellipse cx="0" cy="-9" rx="4.2" ry="7.8" fill="#fad4dc" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="3" fill="#e6d2a4" />
+        </g>
+      </svg>
+
+      <div class="reveal text-center mb-10 relative z-10">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-rosa-deep font-semibold mb-1.5">
+          Nuestro Gran Día
+        </p>
+        <h2 class="font-serif italic text-3xl sm:text-4xl text-aviacion-deep font-semibold">
+          Itinerario
+        </h2>
+        <div class="flex items-center justify-center gap-2 mt-3">
+          <span class="w-10 h-[1px] bg-aviacion/35"></span>
+          <svg class="w-3.5 h-3.5 text-aviacion animate-heartbeat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="w-10 h-[1px] bg-aviacion/35"></span>
+        </div>
+      </div>
+
+      <div class="relative max-w-sm mx-auto z-10">
+        <div class="absolute left-[27px] top-6 bottom-6 w-[1.5px] bg-gradient-to-b from-aviacion/45 via-rosa/60 to-aviacion/45" aria-hidden="true"></div>
+
+        <ul class="space-y-5">
+          <!-- 4:00 pm - Ceremonia religiosa Cristiana -->
+          <li class="reveal-left relative flex items-center gap-4">
+            <div class="icon-badge relative z-10 w-14 h-14 rounded-full bg-aviacion-soft border border-aviacion/30 text-aviacion flex items-center justify-center shrink-0 shadow-sm p-2.5">
+              <svg class="w-7 h-7 icon-church" viewBox="0 0 24 24" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M10 4h4" stroke="#7a1628" stroke-width="1.8" />
+                <path d="M12 6L6 11v10h12V11l-6-5z" />
+                <path d="M10 21v-5a2 2 0 014 0v5" />
+                <path d="M3 13l3-2M21 13l-3-2" />
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl border border-dumbo-border px-4 py-3 flex-1 shadow-[0_4px_14px_rgba(30,58,86,0.06)]">
+              <span class="block text-xs font-semibold tracking-wider text-aviacion uppercase lining-nums">4:00 pm</span>
+              <span class="block font-serif text-lg text-aviacion-deep font-medium leading-snug">Ceremonia religiosa Cristiana</span>
+            </div>
+          </li>
+
+          <!-- 5:00 pm - Brindis -->
+          <li class="reveal-right relative flex items-center gap-4">
+            <div class="icon-badge relative z-10 w-14 h-14 rounded-full bg-rosa-soft border border-rosa/50 text-rosa-deep flex items-center justify-center shrink-0 shadow-sm p-2.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <g class="glass-left">
+                  <path d="M5 7h5l-1 5a2 2 0 01-3 0L5 7z" />
+                  <path d="M7.5 13v6M5.5 19h4" />
+                </g>
+                <g class="glass-right">
+                  <path d="M14 7h5l-1 5a2 2 0 01-3 0L14 7z" />
+                  <path d="M16.5 13v6M14.5 19h4" />
+                </g>
+                <g class="toast-spark" stroke="#2b4c6f">
+                  <path d="M12 2.5v2.2M9.5 4l1 1M14.5 4l-1 1" />
+                </g>
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl border border-dumbo-border px-4 py-3 flex-1 shadow-[0_4px_14px_rgba(30,58,86,0.06)]">
+              <span class="block text-xs font-semibold tracking-wider text-aviacion uppercase lining-nums">5:00 pm</span>
+              <span class="block font-serif text-lg text-aviacion-deep font-medium leading-snug">Brindis</span>
+            </div>
+          </li>
+
+          <!-- 5:30 pm - Recepción y bienvenida -->
+          <li class="reveal-left relative flex items-center gap-4">
+            <div class="icon-badge relative z-10 w-14 h-14 rounded-full bg-aviacion-soft border border-aviacion/30 text-aviacion flex items-center justify-center shrink-0 shadow-sm p-2.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V11a8 8 0 0116 0v9" />
+                <path class="animate-heartbeat" d="M12 16.5l-.8-.7C9.1 13.9 8 12.8 8 11.4a2.2 2.2 0 014-1.3 2.2 2.2 0 014 1.3c0 1.4-1.1 2.5-3.2 4.4l-.8.7z" fill="#2b4c6f" stroke="none" />
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl border border-dumbo-border px-4 py-3 flex-1 shadow-[0_4px_14px_rgba(30,58,86,0.06)]">
+              <span class="block text-xs font-semibold tracking-wider text-aviacion uppercase lining-nums">5:30 pm</span>
+              <span class="block font-serif text-lg text-aviacion-deep font-medium leading-snug">Recepción y bienvenida</span>
+            </div>
+          </li>
+
+          <!-- 6:30 pm - Alabanza -->
+          <li class="reveal-right relative flex items-center gap-4">
+            <div class="icon-badge relative z-10 w-14 h-14 rounded-full bg-rosa-soft border border-rosa/50 text-rosa-deep flex items-center justify-center shrink-0 shadow-sm p-2.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <g class="icon-note-1">
+                  <path d="M9 17V6l9-2v11" />
+                  <circle cx="6.5" cy="17" r="2.2" />
+                </g>
+                <g class="icon-note-2">
+                  <circle cx="15.5" cy="15" r="2.2" />
+                </g>
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl border border-dumbo-border px-4 py-3 flex-1 shadow-[0_4px_14px_rgba(30,58,86,0.06)]">
+              <span class="block text-xs font-semibold tracking-wider text-aviacion uppercase lining-nums">6:30 pm</span>
+              <span class="block font-serif text-lg text-aviacion-deep font-medium leading-snug">Alabanza</span>
+            </div>
+          </li>
+
+          <!-- 7:30 pm - Cena -->
+          <li class="reveal-left relative flex items-center gap-4">
+            <div class="icon-badge relative z-10 w-14 h-14 rounded-full bg-aviacion-soft border border-aviacion/30 text-aviacion flex items-center justify-center shrink-0 shadow-sm p-2.5">
+              <svg class="w-7 h-7 icon-dinner" viewBox="0 0 24 24" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3v7a2.5 2.5 0 002.5 2.5V21M7.5 3v7M10 3v7" />
+                <path d="M17 3v18M17 3c2.2 0 3 2.2 3 5s-.8 5-3 5" stroke="#f4b6c2" />
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl border border-dumbo-border px-4 py-3 flex-1 shadow-[0_4px_14px_rgba(30,58,86,0.06)]">
+              <span class="block text-xs font-semibold tracking-wider text-aviacion uppercase lining-nums">7:30 pm</span>
+              <span class="block font-serif text-lg text-aviacion-deep font-medium leading-snug">Cena</span>
+            </div>
+          </li>
+
+          <!-- 9:00 pm - Torta -->
+          <li class="reveal-right relative flex items-center gap-4">
+            <div class="icon-badge relative z-10 w-14 h-14 rounded-full bg-rosa-soft border border-rosa/50 text-rosa-deep flex items-center justify-center shrink-0 shadow-sm p-2.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20h18M5 20v-5a2 2 0 012-2h10a2 2 0 012 2v5" />
+                <path d="M7.5 13V9.5a1.5 1.5 0 011.5-1.5h6a1.5 1.5 0 011.5 1.5V13" />
+                <path d="M12 8V6" />
+                <circle class="cake-flame" cx="12" cy="4" r="1.5" fill="#7a1628" stroke="none" />
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl border border-dumbo-border px-4 py-3 flex-1 shadow-[0_4px_14px_rgba(30,58,86,0.06)]">
+              <span class="block text-xs font-semibold tracking-wider text-aviacion uppercase lining-nums">9:00 pm</span>
+              <span class="block font-serif text-lg text-aviacion-deep font-medium leading-snug">Torta</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BANDA FOTOGRÁFICA ROMÁNTICA INTERMEDIA (3.jpeg)                     -->
+    <!-- =================================================================== -->
+    <section
+      class="relative w-full h-56 sm:h-64 overflow-hidden reveal-zoom"
+      style="background: linear-gradient(135deg, #1e3a56 0%, #6d849c 100%);"
+    >
+      <img
+        src="3.jpeg"
+        alt="Sergio y Carmiña al atardecer"
+        class="w-full h-full object-cover object-center"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-aviacion-dark/75 via-aviacion-deep/30 to-aviacion-dark/45 flex items-center justify-center">
+        <div class="text-center px-6">
+          <p class="font-serif text-3xl sm:text-4xl text-white font-semibold drop-shadow-md">
+            Sergio <span class="italic text-rosa-light font-normal">y</span> Carmiña
+          </p>
+          <p class="font-serif lining-nums text-xs uppercase tracking-[0.28em] text-dorado-light mt-1.5">
+            16 · 01 · 2027
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. UBICACIÓN (Casita/salón animado SIN RECORTES)                    -->
+    <!-- =================================================================== -->
+    <section class="px-6 py-14 bg-dumbo-mist/85 text-center relative overflow-hidden">
+      <svg class="animate-sway absolute -left-3 top-10 w-16 h-32 text-aviacion/35 pointer-events-none" viewBox="0 0 60 120" fill="none" aria-hidden="true">
+        <path d="M8,115 C18,85 22,50 14,12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="24" cy="68" r="6" fill="#f4b6c2" opacity="0.75" />
+        <circle cx="20" cy="36" r="4" fill="#7a1628" opacity="0.5" />
+      </svg>
+
+      <div class="reveal mb-8 relative z-10">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-rosa-deep font-semibold mb-1.5">
+          ¿Dónde nos vemos?
+        </p>
+        <h2 class="font-serif italic text-3xl sm:text-4xl text-aviacion-deep font-semibold">
+          Ubicación
+        </h2>
+        <div class="w-16 h-[1.5px] bg-aviacion/45 mx-auto mt-3 shimmer-line"></div>
+      </div>
+
+      <div class="reveal-zoom relative z-10 bg-white rounded-3xl border border-dorado/45 shadow-[0_14px_36px_rgba(30,58,86,0.1)] px-6 py-8 max-w-sm mx-auto">
+        <div class="icon-badge w-16 h-16 mx-auto rounded-full bg-aviacion-soft border border-aviacion/25 text-aviacion flex items-center justify-center mb-4 shadow-sm p-3">
+          <svg class="w-9 h-9" viewBox="0 0 32 32" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              class="animate-heartbeat"
+              d="M16 10.2l-.7-.6C13.5 8 12.6 7.1 12.6 6a1.9 1.9 0 013.4-1.1A1.9 1.9 0 0119.4 6c0 1.1-.9 2-2.7 3.6l-.7.6z"
+              fill="#2b4c6f"
+              stroke="none"
+            />
+            <path d="M5 16.5L16 9l11 7.5" />
+            <path d="M7.5 15v10.5h17V15" />
+            <path d="M13.5 25.5v-5.5a2.5 2.5 0 015 0v5.5" />
+          </svg>
+        </div>
+
+        <p class="text-[11px] uppercase tracking-[0.22em] text-dumbo font-semibold mb-2">
+          Ceremonia y Recepción
+        </p>
+        <h3 class="font-serif text-2xl sm:text-[26px] text-aviacion-deep font-semibold leading-tight">
+          Salón de eventos Tulipán
+        </h3>
+        <p class="text-xs sm:text-sm text-dumbo mt-2 mb-6 lining-nums">
+          4:00 pm — 16 de Enero, 2027
+        </p>
+
+        <a
+          href="https://maps.app.goo.gl/hLCh1nApDkWs41np9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shimmer inline-flex items-center justify-center gap-2 bg-aviacion hover:bg-aviacion-deep text-white text-xs font-medium tracking-[0.16em] uppercase px-7 py-3.5 rounded-full shadow-md transition-all duration-300 hover:-translate-y-0.5"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2" />
+          </svg>
+          Cómo llegar
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. CONFIRMACIÓN DE ASISTENCIA (SIN la sigla RSVP)                   -->
+    <!-- =================================================================== -->
+    <section class="px-6 py-14 botanical-bg text-center">
+      <div class="reveal-zoom relative max-w-sm mx-auto bg-white rounded-3xl border border-rosa/55 shadow-[0_14px_38px_rgba(122,22,40,0.12)] px-6 py-9 overflow-hidden">
+        <!-- Adorno floral superior con flores detalladas en rosado bebé -->
+        <div class="flex justify-center -mt-3 mb-4 animate-sway" aria-hidden="true">
+          <svg class="w-52 h-14" viewBox="0 0 220 60" fill="none">
+            <path d="M110 34 C78 26 46 26 18 34" stroke="#6d849c" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M110 34 C142 26 174 26 202 34" stroke="#6d849c" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M72 30 C64 20 52 20 48 28 C57 32 65 32 72 30Z" fill="#2b4c6f" opacity="0.8" />
+            <path d="M148 30 C156 20 168 20 172 28 C163 32 155 32 148 30Z" fill="#2b4c6f" opacity="0.8" />
+            <g transform="translate(110 28) scale(0.85)">
+              <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#8a2438" />
+              <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#f4b6c2" transform="rotate(60)" />
+              <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#8a2438" transform="rotate(120)" />
+              <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#f4b6c2" transform="rotate(180)" />
+              <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#8a2438" transform="rotate(240)" />
+              <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#f4b6c2" transform="rotate(300)" />
+              <circle cx="0" cy="0" r="3.5" fill="#fff6f8" />
+              <circle cx="0" cy="0" r="1.8" fill="#c8a96a" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="font-serif italic text-3xl sm:text-4xl text-aviacion-deep font-semibold mb-3">
+          Confirmación de Asistencia
+        </h2>
+        <div class="flex items-center justify-center gap-2 mb-5">
+          <span class="w-10 h-[1px] bg-aviacion/35"></span>
+          <svg class="w-3.5 h-3.5 text-aviacion animate-heartbeat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="w-10 h-[1px] bg-aviacion/35"></span>
+        </div>
+
+        <p class="text-xs sm:text-sm leading-relaxed text-dumbo mb-7">
+          Tu presencia hará de este día un momento inolvidable. Por favor, confirma tu asistencia.
+        </p>
+
+        <a
+          href="https://wa.me/59178804207?text=Hola%2C%20confirmo%20con%20mucho%20gusto%20mi%20asistencia%20a%20la%20boda%20de%20Sergio%20Laredo%20y%20Carmi%C3%B1a%20Gonzales%20el%2016%20de%20enero%20en%20el%20Sal%C3%B3n%20de%20eventos%20Tulip%C3%A1n.%20%C2%A1Muchas%20felicidades!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shimmer inline-flex items-center justify-center gap-2.5 w-full sm:w-auto bg-[#e89fb0] hover:bg-[#d68599] text-white text-xs sm:text-sm font-medium tracking-wider uppercase px-7 py-3.5 rounded-full shadow-md transition-all duration-300 hover:-translate-y-0.5"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.03 2C6.5 2 2 6.49 2 12.01c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34a9.97 9.97 0 004.91 1.28h.01c5.52 0 10.02-4.49 10.02-10.01C22.06 6.49 17.56 2 12.03 2zm5.82 14.18c-.25.7-1.45 1.33-2 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.13.08.73-.17 1.43z" />
+          </svg>
+          Confirmar asistencia
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. GALERÍA / CARRUSEL (Orden exacto: 1.jpeg, 2.jpeg, 3.jpeg)        -->
+    <!-- =================================================================== -->
+    <section class="px-5 pt-2 pb-14 botanical-bg">
+      <div class="reveal text-center mb-6">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-rosa-deep font-semibold mb-1">
+          Nuestros Momentos
+        </p>
+        <h2 class="font-serif italic text-3xl text-aviacion-deep font-semibold">
+          Galería
+        </h2>
+      </div>
+
+      <div class="reveal-zoom relative max-w-sm mx-auto">
+        <div
+          id="carousel-viewport"
+          class="relative overflow-hidden rounded-3xl shadow-[0_14px_35px_rgba(30,58,86,0.16)] bg-aviacion-deep aspect-[4/5]"
+        >
+          <div id="carousel-track" class="flex h-full transition-transform duration-500 ease-out">
+            <!-- Foto 1: 1.jpeg (misma que la portada) -->
+            <div class="w-full h-full shrink-0 relative bg-gradient-to-br from-aviacion to-dumbo flex items-center justify-center">
+              <img
+                src="1.jpeg"
+                alt="Retrato de Sergio y Carmiña"
+                class="w-full h-full object-cover object-[center_20%]"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden text-center text-marfil/90 px-6">
+                <p class="font-serif italic text-2xl mb-1">1.jpeg</p>
+                <p class="text-xs tracking-widest uppercase text-rosa-soft">Sergio y Carmiña</p>
+              </div>
+            </div>
+
+            <!-- Foto 2: 2.jpeg -->
+            <div class="w-full h-full shrink-0 relative bg-gradient-to-br from-rosa-deep to-aviacion flex items-center justify-center">
+              <img
+                src="2.jpeg"
+                alt="Sergio y Carmiña sonriendo"
+                class="w-full h-full object-cover object-[center_20%]"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden text-center text-marfil/90 px-6">
+                <p class="font-serif italic text-2xl mb-1">2.jpeg</p>
+                <p class="text-xs tracking-widest uppercase text-rosa-soft">Sergio y Carmiña</p>
+              </div>
+            </div>
+
+            <!-- Foto 3: 3.jpeg -->
+            <div class="w-full h-full shrink-0 relative bg-gradient-to-br from-aviacion-deep to-dumbo flex items-center justify-center">
+              <img
+                src="3.jpeg"
+                alt="Sergio y Carmiña al atardecer"
+                class="w-full h-full object-cover object-center"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden text-center text-marfil/90 px-6">
+                <p class="font-serif italic text-2xl mb-1">3.jpeg</p>
+                <p class="text-xs tracking-widest uppercase text-rosa-soft">Sergio y Carmiña</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flecha Anterior -->
+          <button
+            id="carousel-prev"
+            type="button"
+            aria-label="Foto anterior"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-aviacion-deep flex items-center justify-center shadow-md transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- Flecha Siguiente -->
+          <button
+            id="carousel-next"
+            type="button"
+            aria-label="Foto siguiente"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-aviacion-deep flex items-center justify-center shadow-md transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Indicadores de corazoncitos azules -->
+        <div id="carousel-hearts" class="flex items-center justify-center gap-3 mt-3.5">
+          <button type="button" data-slide="0" aria-label="Ir a foto 1" class="heart-dot text-aviacion scale-110 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+          <button type="button" data-slide="1" aria-label="Ir a foto 2" class="heart-dot text-aviacion/35 hover:text-aviacion transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+          <button type="button" data-slide="2" aria-label="Ir a foto 3" class="heart-dot text-aviacion/35 hover:text-aviacion transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Miniaturas clicables en orden: 1.jpeg, 2.jpeg, 3.jpeg -->
+        <div id="carousel-thumbs" class="grid grid-cols-3 gap-2.5 mt-3">
+          <button
+            type="button"
+            data-slide="0"
+            aria-label="Ver foto 1.jpeg"
+            class="thumb-btn rounded-xl overflow-hidden aspect-[4/3] border-2 border-aviacion opacity-100 transition-all shadow-sm bg-aviacion flex items-center justify-center"
+          >
+            <img
+              src="1.jpeg"
+              alt="Miniatura 1.jpeg"
+              class="w-full h-full object-cover object-[center_20%]"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden text-xs font-serif text-marfil">1.jpeg</span>
+          </button>
+          <button
+            type="button"
+            data-slide="1"
+            aria-label="Ver foto 2.jpeg"
+            class="thumb-btn rounded-xl overflow-hidden aspect-[4/3] border-2 border-transparent opacity-65 hover:opacity-100 transition-all shadow-sm bg-rosa-deep flex items-center justify-center"
+          >
+            <img
+              src="2.jpeg"
+              alt="Miniatura 2.jpeg"
+              class="w-full h-full object-cover object-[center_20%]"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden text-xs font-serif text-marfil">2.jpeg</span>
+          </button>
+          <button
+            type="button"
+            data-slide="2"
+            aria-label="Ver foto 3.jpeg"
+            class="thumb-btn rounded-xl overflow-hidden aspect-[4/3] border-2 border-transparent opacity-65 hover:opacity-100 transition-all shadow-sm bg-aviacion-deep flex items-center justify-center"
+          >
+            <img
+              src="3.jpeg"
+              alt="Miniatura 3.jpeg"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden text-xs font-serif text-marfil">3.jpeg</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pie de página elegante con flor detallada en rosado bebé -->
+    <footer class="py-9 px-6 text-center bg-aviacion-dark text-marfil/90 relative overflow-hidden">
+      <div class="flex justify-center mb-3 animate-sway" aria-hidden="true">
+        <svg class="w-44 h-12" viewBox="0 0 200 52" fill="none">
+          <path d="M100 28 C72 22 44 22 18 28" stroke="#c8a96a" stroke-width="1.2" opacity="0.7" />
+          <path d="M100 28 C128 22 156 22 182 28" stroke="#c8a96a" stroke-width="1.2" opacity="0.7" />
+          <g transform="translate(100 26) scale(0.75)">
+            <ellipse cx="0" cy="-9" rx="4.2" ry="8" fill="#fad4dc" />
+            <ellipse cx="0" cy="-9" rx="4.2" ry="8" fill="#f4b6c2" transform="rotate(72)" />
+            <ellipse cx="0" cy="-9" rx="4.2" ry="8" fill="#fad4dc" transform="rotate(144)" />
+            <ellipse cx="0" cy="-9" rx="4.2" ry="8" fill="#f4b6c2" transform="rotate(216)" />
+            <ellipse cx="0" cy="-9" rx="4.2" ry="8" fill="#fff6f8" transform="rotate(288)" />
+            <circle cx="0" cy="0" r="3" fill="#c8a96a" />
+          </g>
+        </svg>
+      </div>
+      <p class="font-serif text-2xl text-rosa-soft font-medium mb-1">
+        Sergio <span class="italic">y</span> Carmiña
+      </p>
+      <p class="font-serif lining-nums text-xs tracking-[0.26em] uppercase text-dorado-light">
+        16 de Enero, 2027
+      </p>
+    </footer>
+  </main>
+
+  <!-- Botón flotante de música -->
+  <button
+    id="music-toggle-floating"
+    type="button"
+    aria-label="Pausar o reanudar música"
+    class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-aviacion hover:bg-aviacion-deep text-white shadow-xl border border-rosa-light/45 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none"
+  >
+    <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <svg class="icon-pause w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. PÉTALOS Y HOJITAS EN TONOS ROSADO BEBÉ */
+      const petalsLayer = document.getElementById('petals-layer');
+      const petalColors = ['#f4b6c2', '#fad4dc', '#f8c8d4', '#fce4ea'];
+
+      if (petalsLayer) {
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('div');
+          el.className = 'petal';
+          const size = 12 + Math.random() * 11;
+          el.style.left = `${Math.random() * 100}%`;
+          el.style.width = `${size}px`;
+          el.style.height = `${size}px`;
+          el.style.animationDuration = `${10 + Math.random() * 8}s`;
+          el.style.animationDelay = `${Math.random() * -16}s`;
+          el.innerHTML = `<svg viewBox="0 0 24 24" fill="${petalColors[i % petalColors.length]}" width="100%" height="100%">
+            <path d="M12 2C7.5 6 5 10.5 7.5 16.5C9 20 12 22 12 22C12 22 15 20 16.5 16.5C19 10.5 16.5 6 12 2Z" opacity="0.82"/>
+          </svg>`;
+          petalsLayer.appendChild(el);
+        }
+      }
+
+      /* 2. REPRODUCTOR DUAL (musica.mp3 prioritario + respaldo YouTube) */
+      const localAudio = document.getElementById('local-audio');
+      const barToggleBtn = document.getElementById('music-toggle-bar');
+      const floatToggleBtn = document.getElementById('music-toggle-floating');
+      const musicBars = document.querySelector('.music-bars');
+      const musicProgress = document.getElementById('music-progress');
+
+      let ytPlayer = null;
+      let isYtReady = false;
+      let isPlaying = false;
+      let usingLocalAudio = false;
+      let pendingPlay = false;
+
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        [barToggleBtn, floatToggleBtn].forEach((btn) => {
+          if (!btn) return;
+          const playIcon = btn.querySelector('.icon-play');
+          const pauseIcon = btn.querySelector('.icon-pause');
+          if (playing) {
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+          } else {
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+          }
+        });
+        if (musicBars) musicBars.classList.toggle('paused', !playing);
+        if (musicProgress) musicProgress.classList.toggle('playing', playing);
+      }
+
+      function playYouTubeFallback() {
+        try {
+          if (ytPlayer && isYtReady && typeof ytPlayer.playVideo === 'function') {
+            ytPlayer.setVolume(75);
+            ytPlayer.playVideo();
+            updateMusicUI(true);
+          } else {
+            pendingPlay = true;
+          }
+        } catch (err) {
+          console.warn('Audio YouTube en espera:', err);
+        }
+      }
+
+      function playMusic() {
+        if (localAudio) {
+          const playPromise = localAudio.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                usingLocalAudio = true;
+                updateMusicUI(true);
+              })
+              .catch(() => {
+                usingLocalAudio = false;
+                playYouTubeFallback();
+              });
+            return;
+          }
+        }
+        playYouTubeFallback();
+      }
+
+      function pauseMusic() {
+        if (usingLocalAudio && localAudio) {
+          localAudio.pause();
+          updateMusicUI(false);
+          return;
+        }
+        try {
+          if (ytPlayer && isYtReady && typeof ytPlayer.pauseVideo === 'function') {
+            ytPlayer.pauseVideo();
+          }
+        } catch (err) {
+          console.warn('Error al pausar audio:', err);
+        }
+        updateMusicUI(false);
+      }
+
+      function toggleMusic() {
+        if (isPlaying) pauseMusic();
+        else playMusic();
+      }
+
+      const ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(ytScript);
+
+      window.onYouTubeIframeAPIReady = function () {
+        try {
+          ytPlayer = new YT.Player('yt-player', {
+            height: '1',
+            width: '1',
+            videoId: 'LveZsAhVbws',
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              loop: 1,
+              playlist: 'LveZsAhVbws',
+              playsinline: 1
+            },
+            events: {
+              onReady: function () {
+                isYtReady = true;
+                if (pendingPlay && !usingLocalAudio) {
+                  pendingPlay = false;
+                  playYouTubeFallback();
+                }
+              },
+              onStateChange: function (event) {
+                if (usingLocalAudio) return;
+                if (event.data === YT.PlayerState.PLAYING) {
+                  updateMusicUI(true);
+                } else if (
+                  event.data === YT.PlayerState.PAUSED ||
+                  event.data === YT.PlayerState.ENDED
+                ) {
+                  updateMusicUI(false);
+                }
+              }
+            }
+          });
+        } catch (err) {
+          console.warn('Respaldo YouTube no disponible:', err);
+        }
+      };
+
+      if (barToggleBtn) barToggleBtn.addEventListener('click', toggleMusic);
+      if (floatToggleBtn) floatToggleBtn.addEventListener('click', toggleMusic);
+
+      /* 3. APERTURA DEL SOBRE */
+      const envelopeScreen = document.getElementById('envelope-screen');
+      const openBtn = document.getElementById('open-envelope-btn');
+
+      function openEnvelope() {
+        if (!envelopeScreen || envelopeScreen.classList.contains('opened')) return;
+        if (openBtn) openBtn.classList.add('pressing');
+
+        setTimeout(() => {
+          envelopeScreen.classList.add('opened');
+          document.body.classList.remove('envelope-locked');
+          playMusic();
+
+          setTimeout(() => {
+            if (floatToggleBtn) {
+              floatToggleBtn.classList.remove('opacity-0', 'pointer-events-none');
+            }
+          }, 700);
+        }, 140);
+      }
+
+      if (envelopeScreen) envelopeScreen.addEventListener('click', openEnvelope);
+      if (openBtn) {
+        openBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openEnvelope();
+        });
+      }
+
+      /* 4. CUENTA REGRESIVA (16 de enero de 2027, 16:00 hora Bolivia UTC-4) */
+      const targetDate = new Date('2027-01-16T16:00:00-04:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function pad(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const diff = targetDate - Date.now();
+        if (diff <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          return;
+        }
+        elDays.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        elHours.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+        elMinutes.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+        elSeconds.textContent = pad(Math.floor((diff / 1000) % 60));
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* 5. ANIMACIONES DE SCROLL CON FALLBACK SEGURO (nunca se queda oculto) */
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* 6. CARRUSEL DE FOTOS (FLECHAS, CORAZONES, MINIATURAS Y SWIPE) */
+      const track = document.getElementById('carousel-track');
+      const viewport = document.getElementById('carousel-viewport');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const thumbs = document.querySelectorAll('#carousel-thumbs .thumb-btn');
+      const heartDots = document.querySelectorAll('#carousel-hearts .heart-dot');
+
+      let currentSlide = 0;
+      const totalSlides = thumbs.length;
+      let touchStartX = 0;
+
+      function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        thumbs.forEach((btn, i) => {
+          if (i === currentSlide) {
+            btn.classList.add('border-aviacion', 'opacity-100');
+            btn.classList.remove('border-transparent', 'opacity-65');
+          } else {
+            btn.classList.remove('border-aviacion', 'opacity-100');
+            btn.classList.add('border-transparent', 'opacity-65');
+          }
+        });
+        heartDots.forEach((dot, i) => {
+          if (i === currentSlide) {
+            dot.classList.add('text-aviacion', 'scale-110');
+            dot.classList.remove('text-aviacion/35');
+          } else {
+            dot.classList.remove('text-aviacion', 'scale-110');
+            dot.classList.add('text-aviacion/35');
+          }
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      [...thumbs, ...heartDots].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToSlide(Number(btn.getAttribute('data-slide')));
+        });
+      });
+
+      if (viewport) {
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          const delta = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(delta) > 40) {
+            goToSlide(delta > 0 ? currentSlide + 1 : currentSlide - 1);
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
